@@ -60,7 +60,7 @@ No. It can rank available catalog products. The server-side policy and determini
 ### Is Stripe live in this demo?
 Check the badge. DEMO means simulated payment behavior and no money movement. STRIPE TEST MODE means server-side Stripe test credentials are configured and test PaymentIntents are being used. Test Mode still does not move real money.
 
-Does P.A.I. use OBP to pay from a bank account?
+### Does P.A.I. use OBP to pay from a bank account?
 No. The current integration reads the public sandbox bank directory. Account consent and account-level payment initiation are not implemented.
 
 ### What would you build next?
