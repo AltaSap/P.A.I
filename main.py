@@ -862,6 +862,8 @@ def create_transaction_record(body: PaymentCreate, agent, purchase_info: dict | 
             intent = stripe_request("POST", "/payment_intents", {
                 "amount": str(body.amount), "currency": body.currency, "payment_method": body.payment_method,
                 "confirm": "true", "capture_method": capture_method,
+                "automatic_payment_methods[enabled]": "true",
+                "automatic_payment_methods[allow_redirects]": "never",
             "description": (purchase_info or {}).get("title", "P.A.I. protected purchase"),
                 "metadata[trustpay_transaction_id]": tx_id, "metadata[trustpay_agent_id]": agent["id"]
             }, idem="trustpay-" + hashlib.sha256((agent["id"] + ":" + body.idempotency_key).encode()).hexdigest())

@@ -130,6 +130,9 @@ def test_approved_auto_capture_and_idempotency(client):
     assert repeated.json()["id"] == result.json()["id"]
     assert stripe.call_count == 1
     assert stripe.call_args_list[0].args[1] == "/payment_intents"
+    payment_intent_data = stripe.call_args_list[0].args[2]
+    assert payment_intent_data["automatic_payment_methods[enabled]"] == "true"
+    assert payment_intent_data["automatic_payment_methods[allow_redirects]"] == "never"
 
 
 def test_manual_approval_captures_once_and_history(client):
